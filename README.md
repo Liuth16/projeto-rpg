@@ -25,13 +25,19 @@ Certifique-se de ter o **Docker** e o **Docker Compose** instalados em seu compu
    cd projeto-rpg
    ```
 
-2. Execute o ambiente com:
+2. Defina as variáveis de ambiente para a chave da Gemini API no arquivo .env em fastapi-backend:
+
+   ```bash
+   GEMINI_API_KEY=sua_key_aqui
+   ```
+
+3. Execute o ambiente com:
 
    ```
    docker compose up --build
    ```
 
-3. Após a inicialização dos containers:
+4. Após a inicialização dos containers:
 
    - Acesse o jogo em: http://localhost:4200/
 
@@ -73,9 +79,3 @@ Certifique-se de ter o **Docker** e o **Docker Compose** instalados em seu compu
 
 - **Docker** e **Docker Compose** instalados
 - **Gemini API key** válida (pode ser obtida gratuitamente [Aqui](https://aistudio.google.com/apikey))
-
-Defina as variáveis de ambiente para a chave da Gemini API no arquivo .env em fastapi-backend:
-
-```bash
-GEMINI_API_KEY=sua_key_aqui
-```
