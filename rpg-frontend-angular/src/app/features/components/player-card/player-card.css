@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+}
+
+/* Wrapper centers the card */
+.create-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Limit width on large screens */
+.create-card {
+  width: 100%;
+  max-width: 600px; /* doesn’t stretch across screen */
+}
+
+/* Attributes layout */
+.attr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .attr-grid {
+    grid-template-columns: 1fr; /* stack vertically */
+  }
+
+  .create-card {
+    max-width: 100%; /* full width on mobile */
+  }
+}

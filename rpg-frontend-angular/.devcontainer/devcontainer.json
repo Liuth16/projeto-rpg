@@ -1,0 +1,16 @@
+{
+  "name": "Node.js & TypeScript",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+
+  "forwardPorts": [4200],
+  "appPort": [4200],
+  "runArgs": ["--network=devcontainer-network", "--name=frontend"],
+
+  "postCreateCommand": "npm install -g @angular/cli",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["Angular.ng-template", "esbenp.prettier-vscode"]
+    }
+  }
+}

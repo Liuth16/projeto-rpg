@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongodb/mongodb-community-server:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    image: mcr.microsoft.com/devcontainers/python:3.12-bookworm
+    container_name: backend
+    working_dir: /workspace
+    volumes:
+      - ./fastapi-backend:/workspace # (1) mount your backend project folder
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "
+        if [ ! -d .venv ]; then
+          echo 'Creating virtual environment...';
+          python -m venv .venv;
+          echo 'Installing requirements...';
+          if [ -f requirements.txt ]; then
+            .venv/bin/python -m pip install --upgrade pip &&
+            .venv/bin/python -m pip install -r requirements.txt;
+          fi;
+        else
+          echo 'Virtual environment already exists, updating packages...';
+          .venv/bin/python -m pip install --upgrade pip &&
+          if [ -f requirements.txt ]; then .venv/bin/python -m pip install -r requirements.txt; fi;
+        fi &&
+        echo 'Starting FastAPI...' &&
+        .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  frontend:
+    image: mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
+    container_name: frontend
+    working_dir: /workspace
+    volumes:
+      - ./rpg-frontend-angular:/workspace # (2) mount your Angular project folder
+    ports:
+      - "4200:4200"
+    command: >
+      sh -c "
+        if ! command -v ng > /dev/null 2>&1; then
+          echo 'Installing Angular CLI...';
+          npm install -g @angular/cli;
+        fi &&
+        echo 'Installing dependencies...' &&
+        npm install &&
+        echo 'Starting Angular app...' &&
+        npm start
+      "
+
+volumes:
+  mongo_data:

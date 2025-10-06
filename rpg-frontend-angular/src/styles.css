@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+:root {
+  --p-button-text-secondary-color: #fff;
+  --p-button-text-secondary-hover-background: #f5edd6;
+  --background-details-image: url('./assets/background-details.png');
+  --background-image: url('./assets/background-image.avif');
+  --buttontroll-background-image: url('./assets/button-texture.gif');
+  --custom-border: url('./assets/custom-border.webp');
+  --login-background: url('./assets/login-background.avif');
+  --logo: url('./assets/logo.png');
+  --register-background: url('./assets/register-background.png');
+  --swords-icon: url('./assets/swords.png');
+  --mage-avatar: url('./assets/mage.webp');
+  --archer-avatar: url('./assets/archer.jpg');
+  --warrior-avatar: url('./assets/warrior.jpg');
+}
+
+@font-face {
+  font-family: 'customfont'; /* Choose a name for your font */
+  src: url('./assets/fonts/Mikadan\ Regular.woff2') format('woff2');
+}
+
+body {
+  font-family: 'customfont', sans-serif;
+}
+
+p-avatar.mage {
+  background-image: var(--mage-avatar);
+  background-size: cover;
+  background-position: center;
+}
+
+p-avatar.archer {
+  background-image: var(--archer-avatar);
+  background-size: cover;
+  background-position: center;
+}
+
+p-avatar.warrior {
+  background-image: var(--warrior-avatar);
+  background-size: cover;
+  background-position: center;
+}
+
+.blz-button {
+  background: linear-gradient(
+      180deg,
+      rgba(47, 37, 36, 0.66) 0%,
+      rgba(92, 67, 64, 0.5) 51.5%,
+      rgba(128, 90, 85, 0.42) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(66, 50, 48, 0.42) 0%,
+      rgba(66, 50, 48, 0) 33%,
+      rgba(66, 50, 48, 0) 66%,
+      rgba(66, 50, 48, 0.42) 100%
+    ),
+    radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%),
+    var(--buttontroll-background-image) 0% 0%/66.0000026226px 66.0000026226px round, #5c4340;
+  background-blend-mode: overlay, multiply, normal, normal, normal;
+  border: none;
+  border-radius: 0.375rem;
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.66);
+}
+
+.character-select-background {
+  background: var(--background-details-image) center / 220% 220% no-repeat;
+  background-blend-mode: overlay, multiply, normal, normal;
+  border: 15px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.375rem;
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.66);
+  border-image: var(--custom-border) 30 stretch;
+}
+
+.details-background {
+  background: var(--background-details-image) center/220% 220% no-repeat;
+  background-blend-mode: normal;
+  border: 15px solid transparent;
+  border-image: var(--custom-border) 30 stretch;
+  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.66);
+}
+
+.character-card {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: solid 8px rgba(0, 0, 0, 0.66);
+  border-radius: 0px;
+  border-image: var(--buttontroll-background-image) 30 stretch;
+}
