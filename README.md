@@ -19,21 +19,35 @@ Certifique-se de ter o **Docker** e o **Docker Compose** instalados em seu compu
 ### Passos
 
 1. Clone este repositório:
+
    ```bash
-   git clone
+   git clone git@github.com:Liuth16/projeto-rpg.git
    cd projeto-rpg
    ```
 
-# ⚙️ Tecnologias Utilizadas
+2. Execute o ambiente com:
+
+   ```
+   docker compose up --build
+   ```
+
+3. Após a inicialização dos containers:
+
+   - Acesse o jogo em: http://localhost:4200/
+
+   - Acesse a documentação da API em:
+
+   - http://127.0.0.1:8000/docs#/
+
+   - http://127.0.0.1:8000/redoc
+
+# ⚙️ Principais Tecnologias Utilizadas
 
 ## 🖥️ Frontend
 
 - **Angular 20**
 - **PrimeNG**
 - **TailwindCSS**
-- **Signals** e **componentes standalone**
-- **Reactive Forms**
-- **Auth Guard** e **Interceptor**
 
 ## ⚙️ Backend
 
@@ -41,7 +55,6 @@ Certifique-se de ter o **Docker** e o **Docker Compose** instalados em seu compu
 - **Beanie ODM** + **MongoDB**
 - **ChromaDB** (armazenamento vetorial)
 - **Gemini API** (Google GenAI)
-- **Sentence Transformers** (embeddings + reranker)
 
 ---
 
